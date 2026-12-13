@@ -69,7 +69,7 @@ public class BoundSpellbookRecipe extends CustomRecipe {
     }
 
     @Override
-    public ItemStack assemble(CraftingContainer inv, RegistryAccess registryAccess) {
+    public @NotNull ItemStack assemble(CraftingContainer inv, RegistryAccess registryAccess) {
         ItemStack result = HextendedStavesItems.BOUND_SPELLBOOK.getDefaultInstance();
         int pageCount = 0;
 
@@ -93,6 +93,9 @@ public class BoundSpellbookRecipe extends CustomRecipe {
             else if(stack.is(Items.MAP))
                 NBTHelper.putString(result, ItemBoundSpellbook.TAG_BOOK_USE_ACTION, "map");
 
+            // default the tag for use action so it's not null
+            if (!NBTHelper.hasString(result, ItemBoundSpellbook.TAG_BOOK_USE_ACTION))
+                NBTHelper.putString(result, ItemBoundSpellbook.TAG_BOOK_USE_ACTION, "none");
         }
         NBTHelper.putInt(result, ItemBoundSpellbook.TAG_MAX_PAGES, pageCount);
         return result;

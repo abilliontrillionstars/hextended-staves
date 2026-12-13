@@ -2,14 +2,16 @@ package abilliontrillionstars.hextended.items.bookbinding;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.iota.IotaType;
 import at.petrak.hexcasting.api.utils.NBTHelper;
-import at.petrak.hexcasting.common.blocks.akashic.BlockAkashicBookshelf;
 import at.petrak.hexcasting.common.blocks.akashic.BlockEntityAkashicBookshelf;
 import at.petrak.hexcasting.common.items.storage.ItemSpellbook;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -20,7 +22,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import vazkii.patchouli.api.PatchouliAPI;
@@ -49,13 +50,13 @@ public class ItemBoundSpellbook extends ItemSpellbook
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag isAdvanced)
     {
         super.appendHoverText(stack, level, tooltip, isAdvanced);
-        // TODO: add tooltip info for a spellbook's extra attributes
-        //  e.g. right-click action, max page count, other passives
-//        tooltip.add(Component.translatable("hexcasting.tooltip.spellbook.page.sealed",
-//                    Component.literal(String.valueOf(pageIdx)).withStyle(ChatFormatting.WHITE),
-//                    Component.literal(String.valueOf(highest)).withStyle(ChatFormatting.WHITE),
-        //tooltip.add(Component.literal("test!!"));
-        //tooltip.add(Component.literal(NBTHelper.getString(stack, ItemBoundSpellbook.TAG_BOOK_USE_ACTION)));
+
+        String useAction = NBTHelper.getString(stack, ItemBoundSpellbook.TAG_BOOK_USE_ACTION);
+        int maxPages = NBTHelper.getInt(stack, ItemBoundSpellbook.TAG_MAX_PAGES);
+
+        tooltip.add(Component.translatable("hextended.tooltip.bound_spellbook.max_pages", Integer.toString(maxPages)).withStyle(ChatFormatting.DARK_GRAY));
+        if (useAction != null && !useAction.equals("none"))
+            tooltip.add(Component.translatable("hextended.tooltip.bound_spellbook.use_action."+useAction).withStyle(ChatFormatting.GRAY));
     }
 
     public static int highestPage(ItemStack stack)
@@ -100,6 +101,11 @@ public class ItemBoundSpellbook extends ItemSpellbook
         return idx;
     }
 
+    public void onCraftedBy(ItemStack itemStack, Level level, Player player)
+    {
+        level.playSound(player, player.blockPosition(), SoundEvents.UI_LOOM_TAKE_RESULT, SoundSource.PLAYERS, 1f, ((float)Math.random()*0.5f)+0.7f);
+    }
+
     public @NotNull InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand)
     {
         ItemStack stack = player.getItemInHand(hand);
@@ -113,6 +119,7 @@ public class ItemBoundSpellbook extends ItemSpellbook
         if(useAction.equals("book_and_quill"))
         {
             // custom gooey opens here, to store the text to
+            player.openItemGui(stack, hand);
             // see client callback mixin (because I can't access client things like the custom gooey from here)
         }
 
@@ -129,42 +136,30 @@ public class ItemBoundSpellbook extends ItemSpellbook
         BlockPos posClicked = ctx.getClickedPos();
         ItemStack itemstack = ctx.getItemInHand();
 
-        Level level = ctx.getLevel();
-        // everyone say hi ben
-        BlockEntity ben = level.getBlockEntity(posClicked);
-        if (ben instanceof BlockEntityAkashicBookshelf
-            && !level.isClientSide())
+        String useAction = NBTHelper.getString(itemstack, TAG_BOOK_USE_ACTION);
+        if (useAction != null && useAction.equals("map"))
         {
-            // get the shelf's iota
-            BlockEntityAkashicBookshelf shelf = (BlockEntityAkashicBookshelf) ben;
-            CompoundTag tag = shelf.getIotaTag();
-            if (tag == null) return InteractionResult.PASS;
-            Iota shelfIota = IotaType.deserialize(tag, (ServerLevel) level);
-            // get the spellbook page's iota
-            tag = this.readIotaTag(itemstack);
-            if (tag == null) return InteractionResult.PASS;
-            Iota heldIota = IotaType.deserialize(tag, (ServerLevel) level);
+            Level level = ctx.getLevel();
+            // everyone say hi ben
+            BlockEntity ben = level.getBlockEntity(posClicked);
+            // new technique learned: pattern variable! here, the second operand to instanceof
+            // includes a variable name, beshelf. the successful cast is saved to the variable
+            if (ben instanceof BlockEntityAkashicBookshelf beshelf && !level.isClientSide())
+            {
+                // get the shelf's iota
+                CompoundTag tag = beshelf.getIotaTag();
+                if (tag == null) return InteractionResult.PASS;
+                Iota shelfIota = IotaType.deserialize(tag, (ServerLevel) level);
+                // get the spellbook page's iota
+                tag = this.readIotaTag(itemstack);
+                if (tag == null) return InteractionResult.PASS;
+                Iota heldIota = IotaType.deserialize(tag, (ServerLevel) level);
+                // the switcheroo
+                this.writeDatum(itemstack, shelfIota);
+                beshelf.setNewMapping(beshelf.getPattern(), heldIota);
 
-
-
-            // the switcheroo
-            this.writeDatum(itemstack, shelfIota);
-            shelf.setNewMapping(shelf.getPattern(), heldIota);
-
-            // try to update visually?
-            // first, see if I can visually clear it
-            BlockState oldBs = shelf.getBlockState();
-            BlockState newBs = (BlockState) oldBs.setValue(BlockAkashicBookshelf.HAS_BOOKS, false);
-            level.setBlock(shelf.getBlockPos(), newBs, 3);
-            level.sendBlockUpdated(shelf.getBlockPos(), oldBs, newBs, 3);
-            // have you tried turning it off and back on again?
-            newBs = (BlockState) oldBs.setValue(BlockAkashicBookshelf.HAS_BOOKS, true);
-            level.setBlock(shelf.getBlockPos(), newBs, 3);
-            level.sendBlockUpdated(shelf.getBlockPos(), oldBs, newBs, 3);
-
-            // hmm, that didn't work...
-
-            return InteractionResult.SUCCESS;
+                return InteractionResult.SUCCESS;
+            }
         }
         return InteractionResult.PASS;
     }
