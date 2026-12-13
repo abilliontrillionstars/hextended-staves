@@ -36,6 +36,18 @@
     "hextended:staff/obsidian",
     "hextended:staff/purpur",
     "hextended:staff/long/obsidian",
-    "hextended:staff/long/purpur"
+    "hextended:staff/long/purpur",
+
+
+    "hextended:staff/interop/bosnia/livingwood",
+    "hextended:staff/interop/bosnia/dreamwood",
+    "hextended:staff/interop/bosnia/elementium",
+    "hextended:staff/interop/bosnia/manasteel",
+    "hextended:staff/interop/bosnia/terrasteel",
+    "hextended:staff/long/interop/bosnia/livingwood",
+    "hextended:staff/long/interop/bosnia/dreamwood",
+    "hextended:staff/long/interop/bosnia/elementium",
+    "hextended:staff/long/interop/bosnia/manasteel",
+    "hextended:staff/long/interop/bosnia/terrasteel"
   ]
 }
