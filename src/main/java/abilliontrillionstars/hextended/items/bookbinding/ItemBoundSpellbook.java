@@ -4,11 +4,8 @@ import at.petrak.hexcasting.api.casting.iota.IotaType;
 import at.petrak.hexcasting.api.utils.NBTHelper;
 import at.petrak.hexcasting.common.blocks.akashic.BlockAkashicBookshelf;
 import at.petrak.hexcasting.common.blocks.akashic.BlockEntityAkashicBookshelf;
-import at.petrak.hexcasting.common.entities.EntityWallScroll;
 import at.petrak.hexcasting.common.items.storage.ItemSpellbook;
-import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -17,16 +14,13 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.gameevent.GameEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import vazkii.patchouli.api.PatchouliAPI;
@@ -48,14 +42,15 @@ public class ItemBoundSpellbook extends ItemSpellbook
     public static final int DEFAULT_MAX_PAGES = 32;
 
     public static final String TAG_BOOK_USE_ACTION = "book_use_action";
-
+    // TODO: have ItemBoundSpellbook extend/implement DyableItem for a colored cover
     public ItemBoundSpellbook(Properties properties) {super(properties);}
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag isAdvanced)
     {
         super.appendHoverText(stack, level, tooltip, isAdvanced);
-        // add some extra info here for extra attributes
+        // TODO: add tooltip info for a spellbook's extra attributes
+        //  e.g. right-click action, max page count, other passives
 //        tooltip.add(Component.translatable("hexcasting.tooltip.spellbook.page.sealed",
 //                    Component.literal(String.valueOf(pageIdx)).withStyle(ChatFormatting.WHITE),
 //                    Component.literal(String.valueOf(highest)).withStyle(ChatFormatting.WHITE),

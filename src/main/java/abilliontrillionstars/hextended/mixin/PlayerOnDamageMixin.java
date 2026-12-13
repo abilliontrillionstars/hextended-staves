@@ -22,6 +22,7 @@ public class PlayerOnDamageMixin
         if (dmgType.equals("hexcasting.overcast"))
             HextendedStaves.LOGGER.info("player overcasted!");
             // TODO: NOT move this to per-plat MUEJEJEJE
+            //  (also uh, implement the actual behavior lol)
             // change the diadem to an empty one
         }
     }
