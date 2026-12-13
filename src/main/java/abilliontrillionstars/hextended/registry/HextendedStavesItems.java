@@ -91,16 +91,16 @@ public class HextendedStavesItems
 
 
 
-    public static final ItemStaff LIVINGWOOD_STAFF = makeStaff("livingwood", new ItemStaff(new Item.Properties().stacksTo(1)));
-    public static final ItemStaff MANASTEEL_STAFF = makeStaff("manasteel", new ItemStaff(new Item.Properties().stacksTo(1)));
-    public static final ItemStaff TERRASTEEL_STAFF = makeStaff("terrasteel", new ItemStaff(new Item.Properties().stacksTo(1)));
-    public static final ItemStaff DREAMWOOD_STAFF = makeStaff("dreamwood", new ItemStaff(new Item.Properties().stacksTo(1)));
-    public static final ItemStaff ELEMENTIUM_STAFF = makeStaff("elementium", new ItemStaff(new Item.Properties().stacksTo(1)));
-    public static final ItemExtendedStaff EXTENDED_LIVINGWOOD_STAFF = makeLongStaff("livingwood", new ItemExtendedStaff(new Item.Properties().stacksTo(1)));
-    public static final ItemExtendedStaff EXTENDED_MANASTEEL_STAFF = makeLongStaff("manasteel", new ItemExtendedStaff(new Item.Properties().stacksTo(1)));
-    public static final ItemExtendedStaff EXTENDED_TERRASTEEL_STAFF = makeLongStaff("terrasteel", new ItemExtendedStaff(new Item.Properties().stacksTo(1)));
-    public static final ItemExtendedStaff EXTENDED_DREAMWOOD_STAFF = makeLongStaff("dreamwood", new ItemExtendedStaff(new Item.Properties().stacksTo(1)));
-    public static final ItemExtendedStaff EXTENDED_ELEMENTIUM_STAFF = makeLongStaff("elementium", new ItemExtendedStaff(new Item.Properties().stacksTo(1)));
+    public static final ItemStaff LIVINGWOOD_STAFF = makeStaff("interop/bosnia/livingwood", new ItemStaff(new Item.Properties().stacksTo(1)));
+    public static final ItemStaff MANASTEEL_STAFF = makeStaff("interop/bosnia/manasteel", new ItemStaff(new Item.Properties().stacksTo(1)));
+    public static final ItemStaff TERRASTEEL_STAFF = makeStaff("interop/bosnia/terrasteel", new ItemStaff(new Item.Properties().stacksTo(1)));
+    public static final ItemStaff DREAMWOOD_STAFF = makeStaff("interop/bosnia/dreamwood", new ItemStaff(new Item.Properties().stacksTo(1)));
+    public static final ItemStaff ELEMENTIUM_STAFF = makeStaff("interop/bosnia/elementium", new ItemStaff(new Item.Properties().stacksTo(1)));
+    public static final ItemExtendedStaff EXTENDED_LIVINGWOOD_STAFF = makeLongStaff("interop/bosnia/livingwood", new ItemExtendedStaff(new Item.Properties().stacksTo(1)));
+    public static final ItemExtendedStaff EXTENDED_MANASTEEL_STAFF = makeLongStaff("interop/bosnia/manasteel", new ItemExtendedStaff(new Item.Properties().stacksTo(1)));
+    public static final ItemExtendedStaff EXTENDED_TERRASTEEL_STAFF = makeLongStaff("interop/bosnia/terrasteel", new ItemExtendedStaff(new Item.Properties().stacksTo(1)));
+    public static final ItemExtendedStaff EXTENDED_DREAMWOOD_STAFF = makeLongStaff("interop/bosnia/dreamwood", new ItemExtendedStaff(new Item.Properties().stacksTo(1)));
+    public static final ItemExtendedStaff EXTENDED_ELEMENTIUM_STAFF = makeLongStaff("interop/bosnia/elementium", new ItemExtendedStaff(new Item.Properties().stacksTo(1)));
 
 
     private static void registerConditionalItems()
