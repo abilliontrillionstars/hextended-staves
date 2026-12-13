@@ -1,0 +1,41 @@
+{
+  "name": "hextended.entry.bookbinding",
+  "category": "hexcasting:items",
+  "icon": "hextended:spellbook_cover",
+  "sortnum": 3,
+  "advancement": "hexcasting:root",
+  "read_by_default": false,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "hextended.page.bookbinding.0"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "hextended:bookbinding/spellbook_cover",
+      "text": "hextended.page.bookbinding.crafting.0.desc"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "hextended.page.bookbinding.1"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "hextended:bookbinding/bound_spellbook_example_1",
+      "text": "hextended.page.bookbinding.crafting.1.desc"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "hextended.page.bookbinding.2"
+    },
+    {
+      "type": "hexcasting:crafting_multi",
+      "recipes": [
+        "hextended:bookbinding/bound_spellbook_example_2",
+        "hextended:bookbinding/bound_spellbook_example_3",
+        "hextended:bookbinding/bound_spellbook_example_4"
+      ],
+      "text": "hextended.page.bookbinding.crafting.2.desc"
+    }
+  ]
+}

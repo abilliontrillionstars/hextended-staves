@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": {"item": "hexcasting:scroll_small"},
+    "Q": {"item": "minecraft:writable_book"},
+    "B": {"item": "hextended:spellbook_cover"}
+  },
+  "pattern": [
+    " SS",
+    "QBS",
+    "  S"
+  ],
+  "result": {"item": "hextended:bound_spellbook"},
+  "show_notification": false
+}

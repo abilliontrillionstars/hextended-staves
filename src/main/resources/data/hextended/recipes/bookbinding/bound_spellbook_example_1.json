@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": {"item": "hexcasting:scroll_small"},
+    "M": {"item": "hexcasting:scroll_medium"},
+    "L": {"item": "hexcasting:scroll"},
+    "F": {"item": "hexcasting:focus"},
+    "B": {"item": "hextended:spellbook_cover"}
+  },
+  "pattern": [
+    "LFL",
+    "SBM",
+    "MSS"
+  ],
+  "result": {"item": "hextended:bound_spellbook"},
+  "show_notification": false
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "M": {"item": "hexcasting:scroll_medium"},
+    "P": {"item": "patchouli:guide_book"},
+    "B": {"item": "hextended:spellbook_cover"}
+  },
+  "pattern": [
+    "MMM",
+    "MBM",
+    "MMP"
+  ],
+  "result": {"item": "hextended:bound_spellbook"},
+  "show_notification": false
+}

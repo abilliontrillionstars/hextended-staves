@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "L": {"item": "hexcasting:scroll"},
+    "M": {"item": "minecraft:map"},
+    "B": {"item": "hextended:spellbook_cover"}
+  },
+  "pattern": [
+    " L ",
+    "LBL",
+    " M "
+  ],
+  "result": {"item": "hextended:bound_spellbook"},
+  "show_notification": false
+}
