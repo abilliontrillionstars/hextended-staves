@@ -2,7 +2,7 @@
   "name": "hextended.entry.base_diadem",
   "flag": "debug",
   "category": "hexcasting:items",
-  "icon": "hextended:charged_amethyst_diadem",
+  "icon": "hextended:charged_diadem",
   "sortnum": 16,
   "advancement": "hexcasting:root",
   "read_by_default": false,
@@ -13,12 +13,12 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "minecraft:diamond_helmet",
+      "recipe": "hextended:charged_diadem",
       "text": "hextended.page.base_diadem.crafting.desc"
     },
     {
       "type": "patchouli:text",
-      "advancement": "hexcasting:enlightenment",
+      "advancement": "hextended:diadem_protect",
       "text": "hextended.page.base_diadem.1"
     }
   ]

@@ -60,6 +60,13 @@
   "item.hextended.spellbook_cover": "Empty Spellbook Cover",
   "item.hextended.bound_spellbook": "Bound Spellbook",
 
+  "hextended.tooltip.bound_spellbook.max_pages": "%s Total Pages",
+  "hextended.tooltip.bound_spellbook.use_action.map": "Threaded: Akashic Exchange",
+  "hextended.tooltip.bound_spellbook.use_action.book_and_quill": "Threaded: Annotation Margins",
+  "hextended.tooltip.bound_spellbook.use_action.hexbook": "Threaded: Hex Notebook",
+
+  "item.hextended.charged_diadem": "Charged Amethyst Diadem",
+
   "hextended.entry.basic_extended_staves": "Extended Staves",
   "hextended.page.basic_extended_staves.0" : "As I learn more about this art, I find myself yearning for variety in my instruments just as I do in my work. I've since $(italic)cast/$ some time into the craftmanship of these curious sticks. The length allows for a miniscule addition in grid space, but not as I might get from a $(l:items/lens)$(item)Scrying Lens/$. As such, I find the choice between it and $(l:items/staff)$(item)its shorter sibling/$ can still be made of preference, rather than use.",
   "hextended.page.basic_extended_staves.crafting.header.0": "Extended Staves",
@@ -107,11 +114,6 @@
   "hextended.page.base_diadem.0": "Amid the admiration of such a glimmering stone, I'd begun wondering how it could fancy as part of some tasteful adornment. Naturally, my first construction would take the shape of a--$(br2)I was met with... a feeling. A sensation. The resonation of the crystal against my temples... I began to hear the quiet hum of the world surround me, like a tuning fork struck with its mallet. It's almost soothing.",
   "hextended.page.base_diadem.crafting.desc": "The vibrations, they prod at the edges of my thoughts before slipping away. I feel as a cauldron filling with water under the rain, the excess trickling over the brim and lost. There must be $(#54398a)something more/$ to this...",
   "hextended.page.base_diadem.1": "It... saved me. The _Hex tore through my... my bag, and if I had not... worn this--if I had placed it atop my head not before Nature surged to exact its payment--",
-
-  "hextended.tooltip.bound_spellbook.max_pages": "%s Total Pages",
-  "hextended.tooltip.bound_spellbook.use_action.map": "Threaded: Akashic Exchange",
-  "hextended.tooltip.bound_spellbook.use_action.book_and_quill": "Threaded: Annotation Margins",
-  "hextended.tooltip.bound_spellbook.use_action.hexbook": "Threaded: Hex Notebook",
 
   "advancement.hextended:diadem_protect" : "A Hair's Breadth",
   "advancement.hextended:diadem_protect.desc" : "Be saved by having a crystal shatter in place of your mind."
